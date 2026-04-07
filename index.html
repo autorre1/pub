@@ -1,0 +1,775 @@
+﻿<!-- index.html -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Independent freelance web developer. Remote, project-based digital services. No physical products.">
+  <title>Autumn Banks — Independent Web Developer</title>
+
+  <style>
+    :root{
+      --bg:#f3efe8;
+      --paper:#fffdf9;
+      --ink:#1c1815;
+      --muted:#6f665f;
+      --line:rgba(28,24,21,.10);
+      --accent:#b96e4a;
+      --accent2:#5f7d6b;
+      --soft:#efe6da;
+      --soft2:#edf1ec;
+      --radius:22px;
+      --shadow:0 18px 55px rgba(34,26,20,.08);
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:var(--sans);
+      color:var(--ink);
+      background:
+        radial-gradient(900px 540px at 10% 8%, rgba(185,110,74,.10), transparent 60%),
+        radial-gradient(800px 480px at 90% 16%, rgba(95,125,107,.10), transparent 62%),
+        linear-gradient(180deg, #ffffff 0%, var(--bg) 100%);
+    }
+
+    a{color:inherit}
+    .wrap{
+      max-width:1160px;
+      margin:auto;
+      padding:28px 18px 86px;
+    }
+
+    header{
+      display:grid;
+      grid-template-columns:1fr auto;
+      gap:18px;
+      align-items:start;
+      padding:20px 22px;
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      background:rgba(255,253,249,.90);
+      box-shadow:var(--shadow);
+      backdrop-filter:blur(6px);
+    }
+
+    @media (max-width:880px){
+      header{grid-template-columns:1fr}
+    }
+
+    .brand h1{
+      margin:0;
+      font-size:25px;
+      letter-spacing:.2px;
+    }
+
+    .brand p{
+      margin:7px 0 0;
+      color:var(--muted);
+      font-size:13.5px;
+      line-height:1.6;
+      max-width:76ch;
+    }
+
+    .nav{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      justify-content:flex-end;
+    }
+
+    .nav a{
+      text-decoration:none;
+      font-size:12.5px;
+      padding:8px 12px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background:#fff;
+      transition:.15s ease;
+      white-space:nowrap;
+    }
+
+    .nav a:hover{
+      transform:translateY(-1px);
+      background:var(--soft);
+    }
+
+    .hero{
+      margin-top:18px;
+      display:grid;
+      grid-template-columns:1.18fr .82fr;
+      gap:18px;
+      align-items:stretch;
+    }
+
+    @media (max-width:960px){
+      .hero{grid-template-columns:1fr}
+    }
+
+    .card{
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      background:rgba(255,253,249,.93);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+
+    .pad{padding:24px}
+
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:8px 12px;
+      border-radius:999px;
+      border:1px solid rgba(28,24,21,.10);
+      background:linear-gradient(180deg, var(--soft), #f9f5ef);
+      font-size:12px;
+      color:#4e443e;
+      font-family:var(--mono);
+    }
+
+    .dot{
+      width:8px;height:8px;border-radius:50%;
+      background:var(--accent2);
+      box-shadow:0 0 0 4px rgba(95,125,107,.12);
+    }
+
+    h2{
+      margin:14px 0 12px;
+      font-size:40px;
+      line-height:1.06;
+      letter-spacing:.2px;
+    }
+
+    .lead{
+      margin:0;
+      color:var(--muted);
+      font-size:15px;
+      line-height:1.8;
+      max-width:76ch;
+    }
+
+    .badges{
+      margin-top:16px;
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+    }
+
+    .badge{
+      border:1px solid var(--line);
+      background:#fff;
+      border-radius:999px;
+      font-size:12.5px;
+      padding:8px 11px;
+    }
+
+    .refs{
+      margin-top:16px;
+      padding-top:14px;
+      border-top:1px solid var(--line);
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.7;
+    }
+
+    .refs a{
+      text-decoration:none;
+      color:var(--accent);
+      border-bottom:1px dotted rgba(185,110,74,.45);
+    }
+
+    .side-stack{
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+    }
+
+    .mini h3{
+      margin:0 0 10px;
+      font-size:15px;
+    }
+
+    .mini p{
+      margin:0;
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.75;
+    }
+
+    .split{
+      margin-top:18px;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:18px;
+    }
+
+    @media (max-width:960px){
+      .split{grid-template-columns:1fr}
+    }
+
+    .section-title{
+      margin:0 0 12px;
+      font-size:18px;
+      letter-spacing:.2px;
+    }
+
+    .item{
+      padding:12px 0;
+      border-top:1px solid rgba(28,24,21,.08);
+    }
+
+    .item:first-of-type{
+      border-top:0;
+      padding-top:0;
+    }
+
+    .item b{
+      display:block;
+      margin-bottom:5px;
+      font-size:14px;
+    }
+
+    .item span,
+    .item p{
+      display:block;
+      margin:0;
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.8;
+    }
+
+    .wide{
+      margin-top:18px;
+    }
+
+    .columns{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:18px;
+    }
+
+    @media (max-width:960px){
+      .columns{grid-template-columns:1fr}
+    }
+
+    .note{
+      margin-top:14px;
+      border:1px dashed rgba(28,24,21,.14);
+      background:linear-gradient(180deg, rgba(239,230,218,.72), rgba(255,255,255,.82));
+      border-radius:18px;
+      padding:14px 15px;
+      color:#4e443e;
+      font-size:13.6px;
+      line-height:1.75;
+    }
+
+    details{
+      padding:12px 0;
+      border-top:1px solid rgba(28,24,21,.08);
+    }
+
+    details:first-of-type{
+      border-top:0;
+      padding-top:0;
+    }
+
+    summary{
+      cursor:pointer;
+      list-style:none;
+      font-weight:650;
+      font-size:14px;
+    }
+
+    summary::-webkit-details-marker{display:none}
+    summary::after{
+      content:"+";
+      float:right;
+      color:var(--muted);
+      font-family:var(--mono);
+    }
+
+    details[open] summary::after{content:"–"}
+
+    details p{
+      margin:10px 0 0;
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.78;
+    }
+
+    footer{
+      margin-top:20px;
+      display:grid;
+      grid-template-columns:1fr auto;
+      gap:18px;
+      padding:22px;
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      background:rgba(255,253,249,.93);
+      box-shadow:var(--shadow);
+    }
+
+    @media (max-width:860px){
+      footer{grid-template-columns:1fr}
+    }
+
+    .contact{
+      min-width:300px;
+      border:1px solid rgba(28,24,21,.08);
+      border-radius:18px;
+      padding:15px 16px;
+      background:#fff;
+    }
+
+    .contact b{
+      display:block;
+      margin-bottom:8px;
+      font-size:14px;
+    }
+
+    .contact div{
+      font-size:14px;
+      line-height:1.75;
+      color:#453d37;
+    }
+
+    .contact a{
+      text-decoration:none;
+      color:var(--accent);
+      border-bottom:1px dotted rgba(185,110,74,.45);
+    }
+
+    .footnote{
+      margin-top:10px;
+      color:var(--muted);
+      font-size:12.5px;
+      line-height:1.75;
+      max-width:80ch;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <header>
+      <div class="brand">
+        <h1>Autumn Banks</h1>
+        <p>
+          Independent freelance web developer • project-based services • remote collaboration • digital delivery only • no physical products
+        </p>
+      </div>
+
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#deliverables">Deliverables</a>
+        <a href="#process">Process</a>
+        <a href="#security">Security Policy</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <article class="card pad">
+        <div class="eyebrow"><span class="dot"></span> Remote website services • scoped project work • digital handoff</div>
+
+        <h2>Websites built to feel clear, grounded, and genuinely useful.</h2>
+
+        <p class="lead">
+          I provide independent web development services for service-based businesses, solo professionals, and small organizations that need
+          a website to look professional, communicate clearly, and remain practical to manage over time. My work is centered on building
+          websites that present services in a direct and trustworthy way, with structure that helps visitors understand what a business offers,
+          how the process works, and how to get in touch.
+        </p>
+
+        <p class="lead" style="margin-top:12px;">
+          Every project is handled directly by me on a defined, project-by-project basis. Work is completed remotely, and final deliverables
+          are provided digitally as website files, source code, content implementation, and supporting documentation where needed. This business
+          does not sell retail items, does not ship merchandise, and does not provide physical product fulfillment of any kind.
+        </p>
+
+        <div class="badges">
+          <span class="badge">Independent freelancer</span>
+          <span class="badge">Project-based delivery</span>
+          <span class="badge">Remote communication</span>
+          <span class="badge">Digital services only</span>
+          <span class="badge">No physical products</span>
+        </div>
+
+        <div class="refs">
+          Unsplash style references:
+          <a href="https://unsplash.com/photos/1L71sPT5XKc" target="_blank" rel="noopener">Ref 1</a> ·
+          <a href="https://unsplash.com/photos/eCktzGjC-iU" target="_blank" rel="noopener">Ref 2</a> ·
+          <a href="https://unsplash.com/photos/3MtiSMdnoCo" target="_blank" rel="noopener">Ref 3</a>
+        </div>
+      </article>
+
+      <aside class="side-stack">
+        <div class="card pad mini">
+          <h3>Working model</h3>
+          <p>
+            I work independently with clients who need a professional online presence built as a clear digital project. The emphasis is on
+            practical scope, thoughtful layout, clean communication, and a final result that feels credible and easy to use.
+          </p>
+        </div>
+
+        <div class="card pad mini">
+          <h3>Typical project outcomes</h3>
+          <p>
+            Projects may include a service website, landing page, content restructure, or a front-end refresh designed to improve clarity,
+            presentation, and overall usability. All outcomes are delivered electronically.
+          </p>
+        </div>
+
+        <div class="card pad mini">
+          <h3>Business format</h3>
+          <p>
+            Independent freelance digital services only. No product inventory, no physical shipments, and no tangible goods offered through
+            this website or through project delivery.
+          </p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="split" id="about">
+      <article class="card pad">
+        <h3 class="section-title">About</h3>
+
+        <div class="item">
+          <b>Independent web development practice</b>
+          <span>
+            This is an independent freelance service focused on digital web work rather than physical retail or product sales. I work directly
+            with clients to create websites that support business communication, service presentation, and a more polished online presence.
+          </span>
+        </div>
+
+        <div class="item">
+          <b>Approach and priorities</b>
+          <span>
+            My approach favors structure, readability, responsive layout, and clear messaging over unnecessary visual clutter. A business website
+            should explain what is offered, who it serves, and how a visitor can move forward without confusion.
+          </span>
+        </div>
+
+        <div class="item">
+          <b>Who this is designed for</b>
+          <span>
+            These services are a good fit for professionals, service providers, consultants, appointment-based businesses, and smaller teams that
+            need a website delivered as a practical, project-based digital service.
+          </span>
+        </div>
+      </article>
+
+      <article class="card pad">
+        <h3 class="section-title">Who I work with</h3>
+
+        <div class="item">
+          <b>Solo professionals</b>
+          <span>
+            Independent operators who need a site that explains their services, pricing approach, process, or availability in a clear and
+            credible format.
+          </span>
+        </div>
+
+        <div class="item">
+          <b>Service-based businesses</b>
+          <span>
+            Businesses that rely on appointments, inquiries, consultations, service packages, or ongoing client work rather than inventory-driven sales.
+          </span>
+        </div>
+
+        <div class="item">
+          <b>Small organizations</b>
+          <span>
+            Small teams that need a cleaner web presence, better content hierarchy, and a more trustworthy public-facing presentation.
+          </span>
+        </div>
+
+        <div class="note">
+          All services are provided remotely and delivered electronically. No physical products are manufactured, stocked, sold, or shipped.
+        </div>
+      </article>
+    </section>
+
+    <section class="split" id="services">
+      <article class="card pad">
+        <h3 class="section-title">Services</h3>
+
+        <div class="item">
+          <b>Informational business websites</b>
+          <span>
+            Professionally structured websites that explain services, introduce the business, answer common questions, and provide clear next steps
+            for potential clients or customers.
+          </span>
+        </div>
+
+        <div class="item">
+          <b>Landing pages for specific offers</b>
+          <span>
+            Focused pages built around one service, one audience, or one primary conversion goal. These projects help keep messaging concise and
+            easier for visitors to understand.
+          </span>
+        </div>
+
+        <div class="item">
+          <b>Website refresh and content restructuring</b>
+          <span>
+            Updating an existing website to improve clarity, visual flow, readability, responsiveness, and how services are presented to visitors.
+          </span>
+        </div>
+
+        <div class="item">
+          <b>Front-end implementation</b>
+          <span>
+            Clean website development with attention to layout, basic performance, responsive behavior, and maintainable digital handoff.
+          </span>
+        </div>
+      </article>
+
+      <article class="card pad" id="deliverables">
+        <h3 class="section-title">Deliverables</h3>
+
+        <div class="item">
+          <b>Website files and code</b>
+          <span>
+            Final project files delivered digitally, including front-end code and associated assets within the agreed project scope.
+          </span>
+        </div>
+
+        <div class="item">
+          <b>Content implementation</b>
+          <span>
+            Structured placement of approved text, headings, service descriptions, contact information, and related business content.
+          </span>
+        </div>
+
+        <div class="item">
+          <b>Revision phase</b>
+          <span>
+            Adjustments based on review, within the defined scope of the project, to improve clarity, alignment, or presentation details.
+          </span>
+        </div>
+
+        <div class="item">
+          <b>Documentation and handoff</b>
+          <span>
+            Basic notes for launch, file organization, and simple future updates where appropriate. All materials are delivered electronically.
+          </span>
+        </div>
+      </article>
+    </section>
+
+    <section class="wide card pad" id="process">
+      <h3 class="section-title">Project Process</h3>
+
+      <div class="columns">
+        <div>
+          <div class="item">
+            <b>1. Project definition</b>
+            <p>
+              Each engagement begins by identifying what needs to be built, what the site needs to communicate, and what the final deliverables
+              should include. This creates a clear structure for the project from the beginning.
+            </p>
+          </div>
+
+          <div class="item">
+            <b>2. Structure and content planning</b>
+            <p>
+              I organize the overall page flow so the website reads naturally and supports the client’s goals. This may include service sections,
+              business background, process explanation, FAQ content, and contact areas.
+            </p>
+          </div>
+
+          <div class="item">
+            <b>3. Design and development</b>
+            <p>
+              The site is then built with attention to responsive behavior, readable typography, balanced spacing, and a visual style that feels
+              professional without becoming overly busy or difficult to maintain.
+            </p>
+          </div>
+        </div>
+
+        <div>
+          <div class="item">
+            <b>4. Review and refinement</b>
+            <p>
+              Once the main build is ready, review-based refinements can be applied within scope to improve presentation, wording placement,
+              or other agreed adjustments before final delivery.
+            </p>
+          </div>
+
+          <div class="item">
+            <b>5. Final digital delivery</b>
+            <p>
+              Final deliverables are provided electronically. Depending on scope, this may include files, code, assets, and basic documentation.
+              There is no physical product handling or shipping associated with the work.
+            </p>
+          </div>
+
+          <div class="note">
+            This business operates on a remote, project-based service model. Any additional support after delivery is handled separately as a
+            follow-up digital service if requested.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="split">
+      <article class="card pad">
+        <h3 class="section-title">Working Terms</h3>
+
+        <div class="item">
+          <b>Independent / freelance</b>
+          <span>
+            Services are provided independently by Autumn Banks as freelance digital web development work.
+          </span>
+        </div>
+
+        <div class="item">
+          <b>Project-based scope</b>
+          <span>
+            Each engagement is defined by its own scope, timeline, and deliverables rather than being handled as a physical retail transaction.
+          </span>
+        </div>
+
+        <div class="item">
+          <b>Remote collaboration</b>
+          <span>
+            Communication, revisions, and delivery are handled remotely using normal digital communication tools appropriate for project work.
+          </span>
+        </div>
+
+        <div class="item">
+          <b>Digital delivery only</b>
+          <span>
+            All outcomes are digital in nature and may include website files, source code, content implementation, and supporting project documentation.
+          </span>
+        </div>
+
+        <div class="item">
+          <b>No physical products</b>
+          <span>
+            No physical products are created, sold, stocked, stored, or shipped through this business.
+          </span>
+        </div>
+      </article>
+
+      <article class="card pad" id="security">
+        <h3 class="section-title">Security Policy</h3>
+
+        <div class="item">
+          <b>Reasonable care for project materials</b>
+          <span>
+            Reasonable care is taken to maintain the security of project files, website assets, and business communications used during client work.
+            Services are performed remotely using standard digital tools suitable for web development projects.
+          </span>
+        </div>
+
+        <div class="item">
+          <b>Limited access to project information</b>
+          <span>
+            Access to project materials, credentials, and files is limited to what is necessary to complete the agreed scope of work. Information
+            provided by clients is used only for project execution, delivery, revisions, or basic support needs.
+          </span>
+        </div>
+
+        <div class="item">
+          <b>No sale or unrelated use of client data</b>
+          <span>
+            Client information is not sold, rented, or shared for unrelated marketing purposes. Materials shared in connection with a project are
+            handled as project-related digital assets only.
+          </span>
+        </div>
+
+        <div class="item">
+          <b>Retention and electronic delivery</b>
+          <span>
+            Final deliverables are provided electronically, and project materials may be retained only as reasonably needed for delivery,
+            recordkeeping, short-term support, or reference. No physical fulfillment is involved at any point.
+          </span>
+        </div>
+      </article>
+    </section>
+
+    <section class="wide card pad" id="faq">
+      <h3 class="section-title">Frequently Asked Questions</h3>
+
+      <details>
+        <summary>Do you work remotely?</summary>
+        <p>
+          Yes. All services are provided remotely, and communication and delivery are handled through standard digital channels.
+        </p>
+      </details>
+
+      <details>
+        <summary>Is your work project-based?</summary>
+        <p>
+          Yes. Each engagement is scoped individually and delivered as a defined digital project rather than as a recurring physical product sale.
+        </p>
+      </details>
+
+      <details>
+        <summary>What kinds of deliverables are included?</summary>
+        <p>
+          Depending on scope, deliverables may include website files, source code, content implementation, revision updates, and supporting documentation.
+        </p>
+      </details>
+
+      <details>
+        <summary>Do you sell or ship any physical goods?</summary>
+        <p>
+          No. This business provides digital services only. No physical inventory, merchandise, or shipped products are involved.
+        </p>
+      </details>
+
+      <details>
+        <summary>Can you improve an existing website?</summary>
+        <p>
+          Yes. Existing websites can be refreshed, restructured, or updated to improve clarity, usability, and presentation, depending on the project scope.
+        </p>
+      </details>
+
+      <details>
+        <summary>How is project information handled?</summary>
+        <p>
+          Project information is used only for project-related work and handled with reasonable care as part of normal remote web development practice.
+        </p>
+      </details>
+
+      <details>
+        <summary>What happens after delivery?</summary>
+        <p>
+          After delivery, clients receive final files and any agreed documentation electronically. Additional updates or support can be handled separately if requested.
+        </p>
+      </details>
+    </section>
+
+    <footer id="contact">
+      <div>
+        <h3 class="section-title" style="margin-bottom:8px;">Contact</h3>
+        <p class="lead" style="font-size:14.5px; max-width:72ch;">
+          For project inquiries, the best starting point is a short description of the type of website needed, the services to be presented,
+          and any timing goals. I provide independent, project-based web development services delivered remotely and digitally only.
+        </p>
+        <div class="footnote">
+          Independent freelance web development • remote collaboration • project-based delivery • digital services only • no physical products
+        </div>
+      </div>
+
+      <div class="contact" aria-label="Contact details">
+        <b>Autumn Banks</b>
+        <div>Email: <a href="mailto:autorre1@outlook.com">autorre1@outlook.com</a></div>
+        <div>Phone: <a href="tel:+17066693205">706-669-3205</a></div>
+        <div>Address: 254 Burgess Rd, Ellijay, GA 30540</div>
+      </div>
+    </footer>
+
+  </div>
+</body>
+</html>
